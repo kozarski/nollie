@@ -64,7 +64,7 @@ enum DemoMode {
     static let alertsOn = isOn && ProcessInfo.processInfo.arguments.contains("-nollie-demo-alerts")
 
     /// `-nollie-demo-picture`: Try a demo drawn for the App Store, without the marks that say it is the demo.
-    static let picture = isOn && ProcessInfo.processInfo.arguments.contains("-nollie-demo-picture")
+    nonisolated static let picture = isOn && ProcessInfo.processInfo.arguments.contains("-nollie-demo-picture")
 
     /// `-nollie-demo-icloud ready|off|link|signin|later`: away through iCloud, for the away page's pictures.
     static let iCloud: AwayICloudState? = {
@@ -103,7 +103,7 @@ enum DemoMode {
     static let exitRelay: String? = nil
     static let keys: String? = nil
     static let alertsOn = false
-    static let picture = false
+    nonisolated static let picture = false
     static let iCloud: AwayICloudState? = nil
     static let permissions: String? = nil
     nonisolated static let linkedPhone = false

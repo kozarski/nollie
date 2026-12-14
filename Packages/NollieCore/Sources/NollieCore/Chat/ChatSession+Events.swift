@@ -29,7 +29,7 @@ extension ChatSession {
     private func announceReply(_ text: String?, payload: JSONValue, quiet: Bool) {
         guard !quiet, let spoken = text, spoken.contains(where: { !$0.isWhitespace }),
               payload.text("status") != "interrupted" else { return }
-        let note: [String: String] = ["text": spoken, "storedID": storedID]
+        let note: [String: String] = ["text": spoken, "storedID": storedID, "profile": profileName]
         NotificationCenter.default.post(name: .hermesReplyCompleted, object: nil, userInfo: note)
     }
 

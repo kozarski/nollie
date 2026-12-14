@@ -366,7 +366,8 @@ struct BotsHomeHooks: ViewModifier {
             .onReceive(NotificationCenter.default.publisher(for: .hermesReplyCompleted)) { note in
                 guard let runtime, let id = note.userInfo?["storedID"] as? String,
                       let text = note.userInfo?["text"] as? String, !text.isEmpty else { return }
-                home.noteReply(runtime, storedID: id, text: text, visible: model.visibleChatID == id)
+                let profile = note.userInfo?["profile"] as? String
+                home.noteReply(runtime, storedID: id, profile: profile, text: text, visible: model.visibleChatID == id)
             }
             #if DEBUG
             // The build bot's `-nollie-demo-new-bot`: the new-bot sheet, for its picture.

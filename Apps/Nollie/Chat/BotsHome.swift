@@ -159,9 +159,20 @@ final class BotsHome {
 
     /// A reply that just finished in a chat open on this device: its bot's row shows it at once,
     /// counted as read when that chat is the one in front.
-    func noteReply(_ runtime: GatewayRuntime, storedID: String, text: String, visible: Bool) {
+    func noteReply(_ runtime: GatewayRuntime, storedID: String, profile: String? = nil, text: String, visible: Bool) {
         let prefix = runtime.connection.id.uuidString + "|"
-        guard let k = entries.first(where: { $0.key.hasPrefix(prefix) && $0.value.storedID == storedID })?.key else { return }
+        var key = entries.first(where: { $0.key.hasPrefix(prefix) && $0.value.storedID == storedID })?.key
+        if key == nil, let profile, !profile.isEmpty {
+            let candidate = Self.key(runtime.connection.id, profile)
+            if entries[candidate]?.storedID == nil {
+                var entry = entries[candidate] ?? Entry()
+                entry.storedID = storedID
+                entry.noMainChat = false
+                entries[candidate] = entry
+                key = candidate
+            }
+        }
+        guard let k = key else { return }
         entries[k]?.lastText = MainChatCard.oneLine(PlainReply.text(text))
         entries[k]?.lastDate = Date()
         entries[k]?.busy = false

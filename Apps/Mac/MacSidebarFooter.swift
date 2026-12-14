@@ -14,7 +14,7 @@ struct MacAccountName {
         initials = words.isEmpty ? "?" : String(words.prefix(2).compactMap(\.first)).uppercased()
     }
 
-    static let current = MacAccountName(full: NSFullUserName())
+    static let current = MacAccountName(full: DemoMode.picture ? "Alex Reid" : NSFullUserName())
 }
 
 /// The strip at the bottom of the sidebar: who this Mac belongs to, which gateway is connected,
