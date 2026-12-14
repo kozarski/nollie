@@ -13,7 +13,7 @@ Nollie's installers no longer copy workflow helpers into Hermes source. They liv
 with the add-on and travel in its checked Setup Kit. Existing helper copies in a
 separate Hermes installation are left alone.
 
-Hermes v0.23.1 still needs three small source exceptions: the cron guard and the two
+Hermes v1.0.4 still needs three small source exceptions: the cron guard and the two
 Board notification changes. A fully unchanged Hermes install cannot preserve this behavior
 with its current extension points. The managed setup applies only these reviewed exceptions,
 after checking the exact source hashes. It never applies a patch to a running or
@@ -69,7 +69,7 @@ personal deployment manifests and standalone test runners have been retired.
 From the repository root, using a read-only checkout of the pinned commit:
 
 ```sh
-python3 Tools/dev/hermes-overlay.py --source ../hermes-v0.23.1 --check
+python3 Tools/dev/hermes-overlay.py --source ../hermes-v1.0.4 --check
 ```
 
 Omit `--check` to rebuild the reviewed overlay. This copies only the affected
@@ -88,7 +88,7 @@ Run discovery from each test folder:
 (cd Tools/runtime-helper && python3 -m unittest discover -p 'test*.py')
 ```
 
-The integration fixtures find `../hermes-v0.23.1` beside this worktree. Set
+The integration fixtures find `../hermes-v1.0.4` beside this worktree. Set
 `NOLLIE_HERMES_SOURCE` to use another checkout of that pin. They import complete
 Hermes modules by path, with the reviewed overlay selected by an import finder.
 They check the original and replacement hashes, use empty temporary homes, block

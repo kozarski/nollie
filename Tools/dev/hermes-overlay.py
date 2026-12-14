@@ -2,7 +2,7 @@
 """Build Nollie's reviewed changes to the pinned Hermes source, for the managed Mac setup.
 
     python3 Tools/dev/hermes-overlay.py            rebuild Services/Runtime/HermesOverlay
-    python3 Tools/dev/hermes-overlay.py --source /path/to/hermes-v0.23.1 --check
+    python3 Tools/dev/hermes-overlay.py --source /path/to/hermes-v1.0.4 --check
 
 Without --source it downloads the pinned Hermes archive (Tools/pins.json; checked by size and
 SHA-256, cached in build/pins). With --source it checks the local files against the pinned Git

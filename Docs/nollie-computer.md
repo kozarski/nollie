@@ -243,7 +243,7 @@ right Privacy & Security page instead. The status refreshes while the window is 
 ## What is proven, and what still needs a person
 
 Proven on this Mac (Tests/Unit/ComputerHelperTests.swift, run inside the signed DirectDebug app):
-the embedded helper starts, reports version 0.46.1 and embedded mode, refuses `list_windows` from
+the embedded helper starts, reports version 0.73.7 and embedded mode, refuses `list_windows` from
 a plain caller with "outside the capability manifest", reports its permission attribution as
 `host`, allows Finder only inside Nollie's trusted session, refuses another app, `list_apps` and
 `get_screen_size` there, refuses input in a view-only session, stops in under a second, and leaves

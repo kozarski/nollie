@@ -72,6 +72,7 @@ TEMPLATES = {
     'photon: device-token unexpected status %s: %s': (1,),
     'scale-to-zero: flaps suspend rejected: %s %s': (1,),
     'slow session search: path=%s elapsed=%.0fms rows=%s query=%r': (3,),
+    'slow session search: path=%s elapsed=%.0fms admission_wait=%.0fms rows=%s query=%r': (4,),
     'status_callback suppressed for %s/%s: %s': (2,),
     'tool error body truncated for context (%d chars): %s': (1,),
 }

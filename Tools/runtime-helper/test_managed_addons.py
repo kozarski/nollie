@@ -67,7 +67,7 @@ class ManagedAddOnsTests(unittest.TestCase):
         lock = {"sha256": "a" * 64, "path": "nollie-reader/requirements.txt"}
         calls = []
         old, new = "/setup/python/cpython-3.14.8-macos-aarch64-none/bin/python3.14", \
-            "/setup/python/cpython-3.14.10-macos-aarch64-none/bin/python3.14"
+            "/setup/python/cpython-3.14.11-macos-aarch64-none/bin/python3.14"
         run = self.fake_run(calls)
         self.assertEqual(addons.reader_environment(self.kit, self.home, "/fixture/uv", old, lock, "s1", run=run), "built")
         self.assertEqual(addons.reader_environment(self.kit, self.home, "/fixture/uv", old, lock, "s2", run=run), "current")
@@ -410,7 +410,7 @@ class ManagedAddOnsTests(unittest.TestCase):
             target = self.home / "plugins/nollie-mac" / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((source / name).read_bytes())
-        python = self.installation / "python/cpython-3.14.10-macos-aarch64-none/bin/python3.14"
+        python = self.installation / "python/cpython-3.14.11-macos-aarch64-none/bin/python3.14"
         python.parent.mkdir(parents=True, exist_ok=True)
         python.write_bytes(b"#!fixture\n")
         return python.resolve()
