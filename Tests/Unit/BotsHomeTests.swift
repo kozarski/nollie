@@ -194,6 +194,29 @@ import Testing
         await home.refresh(rt)
         #expect(home.entry(rt, "default").storedID == "botchat1")
     }
+
+    @Test func firstReplyForAStarterBotUpdatesItsRowWithoutHijackingAnotherBot() async throws {
+        let rt = try runtime()
+        rt.gatewayStandIn = { method, _ in
+            guard method == "profiles.list" else { throw SocketError.notConnected }
+            return Self.listing
+        }
+        let home = BotsHome()
+        await home.refresh(rt, force: true)
+        #expect(home.entry(rt, "fresh").storedID == nil)
+        #expect(home.entry(rt, "fresh").noMainChat)
+
+        home.noteReply(rt, storedID: "fresh-main-1", profile: "fresh", text: "Ready when you are.", visible: true)
+        #expect(home.entry(rt, "fresh").storedID == "fresh-main-1")
+        #expect(!home.entry(rt, "fresh").noMainChat)
+        #expect(home.entry(rt, "fresh").lastText == "Ready when you are.")
+        #expect(!home.unread(rt, "fresh"))
+
+        // A side chat on a bot that already has a main chat never overwrites its main row.
+        home.noteReply(rt, storedID: "side-chat-2", profile: "default", text: "Side chat reply", visible: false)
+        #expect(home.entry(rt, "default").storedID == "botchat1")
+        #expect(home.entry(rt, "default").lastText == "Done. Your week is planned.")
+    }
 }
 
 private final class MainChatStub: URLProtocol, @unchecked Sendable {

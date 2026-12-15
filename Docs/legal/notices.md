@@ -5,8 +5,8 @@ release DMG carry this list. Check it against every bundled or downloaded binary
 
 ## Inside the app
 - **Cua Driver by Cua AI, Inc., as "Nollie Computer"** (Direct Mac edition only), tag
-  `cua-driver-rs-v0.46.1`, unmodified, MIT. Credit: "Nollie includes Cua Driver by Cua AI, Inc., used
-  under the MIT License." It links 332 Rust crates under permissive licences plus six unmodified
+  `cua-driver-rs-v0.73.7`, unmodified, MIT. Credit: "Nollie includes Cua Driver by Cua AI, Inc., used
+  under the MIT License." It links 335 Rust crates under permissive licences plus six unmodified
   MPL-2.0 UniFFI crates (source at https://github.com/mozilla/uniffi-rs). The build writes every
   licence text; the app carries them in `Contents/Resources/Notices/Nollie Computer/` (`NOTICE.txt`,
   `Cua-Driver-LICENSE.txt`, `Cua-Driver-THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_NOTICES.txt`). Never
@@ -22,16 +22,16 @@ release DMG carry this list. Check it against every bundled or downloaded binary
 ## Linked into the Direct Mac edition
 | Component | Version | Licence | Notice shown |
 |---|---|---|---|
-| Sparkle by the Sparkle Project | 2.10.1 | MIT, with BSD-style and zlib-style notices for a few bundled parts | `LICENSE`, Acknowledgements, and `Contents/Resources/Notices/Sparkle/LICENSE` inside the app. Code as released; its sandbox-only helper services are left out and it is signed by Nollie's Developer ID. Not in the App Store edition |
+| Sparkle by the Sparkle Project | 2.11.0 | MIT, with BSD-style and zlib-style notices for a few bundled parts | `LICENSE`, Acknowledgements, and `Contents/Resources/Notices/Sparkle/LICENSE` inside the app. Code as released; its sandbox-only helper services are left out and it is signed by Nollie's Developer ID. Not in the App Store edition |
 
 ## Downloaded during setup, never bundled
 Every version here is pinned, with its checksum, in `Tools/pins.json`.
 
 | Component | Version | Licence | Notice shown |
 |---|---|---|---|
-| Hermes Agent by Nous Research | 0.23.1 (pinned commit) | MIT | Acknowledgements; "Built on Hermes Agent by Nous Research. Not affiliated." |
-| uv by Astral | 0.13.7 | MIT or Apache-2.0 | Acknowledgements |
-| Python (python-build-standalone) | 3.14.10 | PSF-2.0 and bundled licences | Acknowledgements |
+| Hermes Agent by Nous Research | 1.0.4 (pinned commit) | MIT | Acknowledgements; "Built on Hermes Agent by Nous Research. Not affiliated." |
+| uv by Astral | 0.13.15 | MIT or Apache-2.0 | Acknowledgements |
+| Python (python-build-standalone) | 3.14.11 | PSF-2.0 and bundled licences | Acknowledgements |
 | Hermes's Python packages | locked by hash | Mostly MIT, BSD, Apache-2.0 (listed from the lockfile at release) | Acknowledgements |
 | Trafilatura, pypdf and their dependencies | locked by hash | Apache-2.0, BSD, MIT, MPL | Acknowledgements; only in the page reader's own environment |
 | Local models | per model | Shown before download (for example Apache-2.0) | The download screen |

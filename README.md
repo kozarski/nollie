@@ -27,7 +27,7 @@
 > [Hermes Agent](https://github.com/NousResearch/hermes-agent). Install one app and it sets up a few AI
 > helpers on your Mac that research, write, run errands on the web and keep an eye on things for you.
 > Anything that matters, like sending an email, waits for your yes, on your Mac or iPhone. No accounts, no
-> servers, no tracking. **Version 1.3, Apple silicon Mac on macOS 26+.**
+> servers, no tracking. **Version 1.5, Apple silicon Mac on macOS 26+.**
 
 <p align="center">
   <img src="Docs/Assets/readme-hero.png" alt="Nollie on a Mac: a chat with Nollie, and Mason, Scout and Wren in the sidebar" width="860">
@@ -51,12 +51,23 @@
 
 ## Get it
 
-- **Mac:** the zip or DMG from the [latest release](https://github.com/kozarski/nollie/releases/latest).
-  Signed and notarized by Apple, and it updates itself (always asking first).
+- **Mac (full app, direct download):** the DMG or zip from the [latest GitHub release](https://github.com/kozarski/nollie/releases/latest).
+  Signed and notarized by Apple, and updates itself (always asking first).
+- **Mac (Mac App Store):** [on the Mac App Store](https://apps.apple.com/app/nollie-app/id6825756639?platform=mac).
 - **iPhone, iPad and Apple Watch:** [on the App Store](https://apps.apple.com/app/nollie-app/id6825756639).
 - **You need:** an Apple silicon Mac on macOS 26 or later, iOS or iPadOS 26 or later for the phone app, and
   watchOS 26 or later for the Watch app.
-  First setup downloads about 180 MB, more if you pick a local model.
+  First setup in the direct Mac download fetches about 210 MB, more if you pick a local model.
+
+### Mac App Store vs direct download
+
+Because Apple's Mac App Store requires App Sandbox and does not allow apps to download and run their own
+runtime or control other Mac apps, there are two Mac editions:
+
+| Edition | Best for | What it includes |
+| :--- | :--- | :--- |
+| **Direct download (GitHub Releases)** | Most Mac users | One-click built-in setup (installs and updates Hermes Agent, Python, uv and local models for you), Nollie Computer (controlling approved Mac apps), Papertrail's network filter, Away from home, saved card/sign-in fill and Sparkle updates. |
+| **Mac App Store** | Connecting to an existing Hermes Agent | Sandboxed client that connects to a Hermes Agent already running on your Mac or another machine (or opens **Try a demo**). Managed and updated by the App Store. |
 
 ## Coming Soon
 

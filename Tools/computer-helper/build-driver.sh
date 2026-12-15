@@ -90,13 +90,17 @@ fi
 if [ ! -d "$source/.git" ]; then
   /usr/bin/git clone --quiet --depth 1 --branch "$DRIVER_TAG" --filter=blob:none --no-checkout "$DRIVER_REPO" "$source"
   /usr/bin/git -C "$source" sparse-checkout set --no-cone /LICENSE.md /LICENSING.md /TRADEMARKS.md \
-    /THIRD_PARTY_NOTICES.md /.cargo/ /libs/cua-driver/rust/ /libs/cua/crates/cua-telemetry/ /libs/cua/Cargo.toml \
+    /THIRD_PARTY_NOTICES.md /.cargo/ /libs/cua-driver/rust/ /libs/cua/crates/cua-telemetry/ \
+    /libs/cua/crates/cua-agent-setup/ /libs/cua/crates/cua-home/ /libs/cua/Cargo.toml /libs/cua/skills/ \
     /libs/images/sandbox-images.json /libs/cua/crates/cua-teleport/src/ux/targets.json
   /usr/bin/git -C "$source" checkout --quiet "$DRIVER_COMMIT"
 fi
 [ "$(/usr/bin/git -C "$source" rev-parse HEAD)" = "$DRIVER_COMMIT" ] || { echo "Source is not the pinned commit" >&2; exit 1; }
 [ "$(/usr/bin/git -C "$source" rev-parse HEAD:libs/cua-driver/rust)" = "$DRIVER_TREE" ] || { echo "Driver tree mismatch" >&2; exit 1; }
 [ "$(/usr/bin/git -C "$source" rev-parse HEAD:libs/cua/crates/cua-telemetry)" = "$TELEMETRY_TREE" ] || { echo "Telemetry tree mismatch" >&2; exit 1; }
+[ "$(/usr/bin/git -C "$source" rev-parse HEAD:libs/cua/crates/cua-agent-setup)" = "$AGENT_SETUP_TREE" ] || { echo "Agent setup tree mismatch" >&2; exit 1; }
+[ "$(/usr/bin/git -C "$source" rev-parse HEAD:libs/cua/crates/cua-home)" = "$HOME_TREE" ] || { echo "Home tree mismatch" >&2; exit 1; }
+[ "$(/usr/bin/git -C "$source" rev-parse HEAD:libs/cua/skills)" = "$SKILLS_TREE" ] || { echo "Skills tree mismatch" >&2; exit 1; }
 [ -z "$(/usr/bin/git -C "$source" status --porcelain)" ] || { echo "Source has local changes" >&2; exit 1; }
 workspace="$source/libs/cua-driver/rust"
 check_sha256 "$workspace/Cargo.lock" "$DRIVER_LOCK_SHA256"

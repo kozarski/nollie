@@ -118,7 +118,7 @@ Workflow's Board reader and cron binding helpers live inside `nollie-workflow/he
 Both the standalone installer and managed Setup Kit keep them there; neither copies helpers into
 Hermes source. The add-on imports Hermes's existing Board and locked job-store code.
 
-Three source exceptions remain for Hermes v0.23.1: cron checks must stop before agent creation,
+Three source exceptions remain for Hermes v1.0.4: cron checks must stop before agent creation,
 and Board notifications need a trusted machine tag and accurate timeout wording. Hermes has no
 supported hooks at these points. Quiet Bot Chat needs no change any more: Hermes 0.23 admits every
 Bot Chat delivery as an automated turn and keeps a bare control reply quiet on its own. The managed setup uses the minimal reviewed overlay and checks each pinned

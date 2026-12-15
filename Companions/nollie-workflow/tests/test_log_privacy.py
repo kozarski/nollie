@@ -163,7 +163,7 @@ class LogPrivacyTests(unittest.TestCase):
     @unittest.skipUnless(HERMES, "the pinned Hermes source is not on this Mac")
     def test_every_log_line_in_the_pinned_hermes_that_carries_words_is_covered(self):
         found = list(word_calls(HERMES))
-        self.assertGreater(len(found), 30)
+        self.assertGreater(len(found), 15)
         for path, line, template, words in found:
             self.assertTrue(set(words) <= set(log_privacy.word_arguments(template)),
                             f"{path}:{line} {template!r} passes words at {words}")

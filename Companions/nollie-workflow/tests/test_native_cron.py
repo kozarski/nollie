@@ -27,6 +27,7 @@ class NativeCronTests(unittest.TestCase):
         # job lock and job persistence below all come from the checked Hermes source.
         config = types.ModuleType("hermes_cli.config")
         config.load_config = config.load_config_readonly = lambda: {}
+        config.get_config_path = lambda: self.home / "config.yaml"
         config.InvalidUserConfigError = ValueError
         config.require_parseable_user_config = lambda: None
         config._secure_dir = lambda path: path.chmod(0o700)
@@ -50,7 +51,7 @@ class NativeCronTests(unittest.TestCase):
         # Hermes 0.23 runs a fire inside the profile gateway, which binds the fire's execution
         # before calling run_job. Without that binding run_job hands the fire to the gateway.
         cron_owner = support.hermes_module("gateway.session_cron")
-        token = cron_owner.bind_execution(object(), "fixture-session", job["id"], "fixture-run")
+        token = cron_owner.bind_execution(types.SimpleNamespace(persistence=None), "fixture-session", job["id"], "fixture-run")
         try:
             return self.scheduler.run_job(job, execution_id="fixture-run")
         finally:

@@ -6,7 +6,7 @@ import Foundation
 /// command, saved-PID adoption or process-name scan enters this implementation.
 actor NativeRuntimeBackend: NollieRuntimeBackend {
     typealias Contract = NollieRuntimeContract
-    static let entrypointDigest = "ec4bdd962231cc6dbdd4c23f20545d895f063f586e96557cc7df74d5b05cf4a8"
+    static let entrypointDigest = "665c889d8fe2ef4cf116a2239ef634f88d7bd990d6cbc801f1f5335a3365be35"
     static let addonsDigest = "9c457294fc1cc48f858cfabfebdc7d9c68bf4ca8c509f1e4977a22c523492810"
     private let installations: URL
     private let entrypoint: URL

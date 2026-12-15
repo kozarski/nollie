@@ -32,6 +32,11 @@ class BotChatSilenceTests(unittest.TestCase):
         self.home = self.enterContext(hermes_source())
         # Mailbox and gateway file IO never parse YAML or read a .env file here.
         stub('hermes_yaml')
+        stub('ruamel')
+        stub('ruamel.yaml')
+        stub('ruamel.yaml.error', YAMLError=Exception)
+        stub('requests')
+        stub('psutil')
         stub('dotenv', load_dotenv=lambda *a, **kw: False, dotenv_values=lambda *a, **kw: {})
         self.filters = hermes_module('gateway.response_filters')
 
@@ -134,6 +139,9 @@ class BotChatSilenceTests(unittest.TestCase):
 
             def _should_send_voice_reply(self, *args, **kwargs):
                 return False
+
+            def _voice_realtime_controller_for_event(self, event):
+                return None
         runner = Runner()
         messages = [dict(role='user', content='machine wake'), dict(role='assistant', content=response)]
         original = copy.deepcopy(messages)
@@ -173,11 +181,11 @@ class BotChatSilenceTests(unittest.TestCase):
     def outcome(self, reply, outcome='completed', failed=False):
         bot = hermes_module('gateway.session_bot')
         results = hermes_module('gateway.session_results')
-        row = dict(status='terminal', outcome=outcome)
+        row = SimpleNamespace(status='terminal', outcome=outcome)
+        store = SimpleNamespace(admissions=SimpleNamespace(get=lambda admission_id=None: row))
         saved = {'result': {'final_response': reply, 'failed': failed}}
-        with patch.object(bot, 'get_session_admission', return_value=row), \
-             patch.object(results, 'admission_result', return_value=saved):
-            return bot._admission_outcome(SimpleNamespace(db=None), 'fixture-admission')
+        with patch.object(results, 'admission_result', return_value=saved):
+            return bot._admission_outcome(SimpleNamespace(persistence=store), 'fixture-admission')
 
     def test_relay_receipt_is_quiet_only_for_a_settled_marker(self):
         for text in MARKERS:
@@ -189,17 +197,21 @@ class BotChatSilenceTests(unittest.TestCase):
     # Raw history stays, with the typed row a client needs to hide the pair.
 
     def test_storage_keeps_the_raw_marker_and_the_automated_prompt_kind(self):
-        database = hermes_module('hermes_state')
-        rows = [dict(role='user', content='machine wake', display_kind='internal_notification', timestamp=100.0),
-                dict(role='assistant', content='NO_REPLY', timestamp=101.0),
-                dict(role='user', content='[SILENT]', timestamp=102.0),
-                dict(role='assistant', content='Sure, staying quiet.', timestamp=103.0)]
-        with contextlib.closing(database.SessionDB(db_path=self.home / 'fixture.db')) as db:
-            db.create_session('fixture', source='cli')
-            db.replace_messages('fixture', rows)
-            stored = db.get_messages('fixture')
-        self.assertEqual([row['content'] for row in stored], [row['content'] for row in rows])
-        self.assertEqual([row.get('display_kind') for row in stored], ['internal_notification', None, None, None])
+        assembly = hermes_module('persistence_assembly')
+        sessions_mod = hermes_module('persistence.conversation.sessions')
+        messages_mod = hermes_module('persistence.conversation.messages')
+        rows = [
+            messages_mod.NewMessage(role='user', content='machine wake', display_kind='internal_notification', timestamp=100.0),
+            messages_mod.NewMessage(role='assistant', content='NO_REPLY', timestamp=101.0),
+            messages_mod.NewMessage(role='user', content='[SILENT]', timestamp=102.0),
+            messages_mod.NewMessage(role='assistant', content='Sure, staying quiet.', timestamp=103.0),
+        ]
+        with assembly.open_persistence(assembly.profile_scope(home=self.home), eager=True) as store:
+            sid = store.sessions.create(sessions_mod.NewSession(session_id='fixture', source='cli'))
+            store.messages.replace_transcript(sid, rows, messages_mod.ReplaceMode.DESTRUCTIVE)
+            stored = store.messages.read_transcript(sid)
+        self.assertEqual([row.content for row in stored], [row.content for row in rows])
+        self.assertEqual([row.display_kind for row in stored], ['internal_notification', None, None, None])
 
     def test_resume_returns_the_raw_pair_with_its_types(self):
         history_module = hermes_module('tui_gateway.session_history')

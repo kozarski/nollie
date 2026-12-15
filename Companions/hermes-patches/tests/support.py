@@ -78,11 +78,12 @@ def hermes_source():
         }, clear=True))
         stack.enter_context(patch.object(Path, "home", return_value=Path(home)))
         def expanduser(path):
-            if path == "~" or path.startswith("~/"):
-                return home + path[1:]
-            if path.startswith("~"):
+            raw = os.fspath(path)
+            if raw == "~" or raw.startswith("~/"):
+                return home + raw[1:]
+            if raw.startswith("~"):
                 raise AssertionError("User-home lookups are disabled in fixtures")
-            return path
+            return raw
         stack.enter_context(patch.object(os.path, "expanduser", side_effect=expanduser))
         stack.enter_context(patch.object(sys, "dont_write_bytecode", True))
         stack.enter_context(patch.object(sys, "path", [str(SOURCE), *sys.path]))
